@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Switch Off The Waste</title>
+  <style>
+    :root {
+      --bg: #f3efe4;
+      --ink: #11211f;
+      --deep: #183c3a;
+      --accent: #f4a259;
+      --accent-strong: #ee6c4d;
+      --leaf: #56b870;
+      --soft: #fff9ef;
+      --panel: rgba(255, 249, 239, 0.86);
+      --shadow: rgba(17, 33, 31, 0.14);
+      --danger: #c84630;
+      --calm: #4c956c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(244, 162, 89, 0.35), transparent 32%),
+        radial-gradient(circle at 85% 15%, rgba(86, 184, 112, 0.28), transparent 28%),
+        linear-gradient(160deg, #f7f2e7 0%, #e8f1e3 48%, #d7e6eb 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      width: 22rem;
+      height: 22rem;
+      border-radius: 50%;
+      filter: blur(24px);
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      top: -6rem;
+      right: -6rem;
+      background: rgba(244, 162, 89, 0.45);
+    }
+
+    body::after {
+      left: -7rem;
+      bottom: -8rem;
+      background: rgba(86, 184, 112, 0.4);
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(17, 33, 31, 0.08);
+      box-shadow: 0 18px 40px var(--shadow);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+    }
+
+    .headline {
+      padding: 2.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .headline::before {
+      content: "";
+      position: absolute;
+      right: -4rem;
+      top: -4rem;
+      width: 14rem;
+      height: 14rem;
+      background: radial-gradient(circle, rgba(238, 108, 77, 0.24), transparent 62%);
+      transform: rotate(18deg);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(24, 60, 58, 0.08);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 1rem 0 0.8rem;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      line-height: 0.93;
+      letter-spacing: -0.04em;
+    }
+
+    .headline p {
+      max-width: 38rem;
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+
+    .headline strong {
+      color: var(--accent-strong);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .hero-stat {
+      min-width: 12rem;
+      padding: 1rem 1.1rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.62);
+    }
+
+    .hero-stat span {
+      display: block;
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+    }
+
+    .hero-stat strong {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 1.6rem;
+      color: var(--deep);
+    }
+
+    .scene {
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+
+    .scene-wrap {
+      position: relative;
+      min-height: 340px;
+      border-radius: 24px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, #214449 0%, #2b6d72 38%, #f3d9aa 100%);
+    }
+
+    .sun {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      top: 28px;
+      right: 42px;
+      background: radial-gradient(circle, #fff6be 0%, #f7cc6d 55%, rgba(247, 204, 109, 0.1) 100%);
+      box-shadow: 0 0 60px rgba(247, 204, 109, 0.75);
+    }
+
+    .ground {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 140px;
+      background:
+        linear-gradient(180deg, transparent 0%, transparent 28%, #85b85b 28%, #4c956c 100%);
+    }
+
+    .city {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 84px;
+      height: 160px;
+      display: flex;
+      align-items: flex-end;
+      gap: 18px;
+      padding: 0 26px;
+    }
+
+    .building {
+      position: relative;
+      width: 70px;
+      background: linear-gradient(180deg, #1d3138 0%, #142329 100%);
+      border-radius: 8px 8px 0 0;
+    }
+
+    .building::before {
+      content: "";
+      position: absolute;
+      inset: 12px 10px auto 10px;
+      height: calc(100% - 22px);
+      background:
+        radial-gradient(circle at 20% 15%, var(--window-color, #ffd480) 0 24%, transparent 26%),
+        radial-gradient(circle at 50% 15%, var(--window-color, #ffd480) 0 24%, transparent 26%),
+        radial-gradient(circle at 80% 15%, var(--window-color, #ffd480) 0 24%, transparent 26%),
+        radial-gradient(circle at 20% 37%, var(--window-color, #ffd480) 0 24%, transparent 26%),
+        radial-gradient(circle at 50% 37%, var(--window-color, #ffd480) 0 24%, transparent 26%),
+        radial-gradient(circle at 80% 37%, var(--window-color, #ffd480) 0 24%, transparent 26%),
+        radial-gradient(circle at 20% 59%, var(--window-color, #ffd480) 0 24%, transparent 26%),
+        radial-gradient(circle at 50% 59%, var(--window-color, #ffd480) 0 24%, transparent 26%),
+        radial-gradient(circle at 80% 59%, var(--window-color, #ffd480) 0 24%, transparent 26%),
+        radial-gradient(circle at 20% 81%, var(--window-color, #ffd480) 0 24%, transparent 26%),
+        radial-gradient(circle at 50% 81%, var(--window-color, #ffd480) 0 24%, transparent 26%),
+        radial-gradient(circle at 80% 81%, var(--window-color, #ffd480) 0 24%, transparent 26%);
+      opacity: var(--window-opacity, 0.95);
+    }
+
+    .b1 { height: 118px; }
+    .b2 { height: 160px; }
+    .b3 { height: 105px; }
+    .b4 { height: 148px; }
+    .b5 { height: 130px; }
+
+    .energy-wave {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 36px;
+      height: 14px;
+      border-radius: 999px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.15), rgba(255,255,255,0.8), rgba(255,255,255,0.15));
+      transform-origin: left center;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scaleX(0.35); opacity: 0.35; }
+      50% { transform: scaleX(1); opacity: 0.95; }
+    }
+
+    .scene-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+    }
+
+    .meter {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.4rem;
+    }
+
+    .controls,
+    .insights {
+      padding: 1.5rem;
+    }
+
+    h2, h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1.4rem;
+      letter-spacing: -0.03em;
+    }
+
+    .subcopy {
+      margin: 0 0 1.3rem;
+      line-height: 1.65;
+      color: rgba(17, 33, 31, 0.82);
+    }
+
+    .device-list {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .device {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.95rem 1rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(17, 33, 31, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .device:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(17, 33, 31, 0.08);
+    }
+
+    .device.active {
+      background: rgba(244, 162, 89, 0.16);
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(24, 60, 58, 0.1);
+      font-size: 1.25rem;
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      font-weight: 700;
+    }
+
+    .device strong {
+      display: block;
+      font-size: 1.04rem;
+    }
+
+    .device span {
+      display: block;
+      font-size: 0.92rem;
+      opacity: 0.72;
+    }
+
+    .switch {
+      width: 66px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      background: #d7ddd7;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s ease;
+    }
+
+    .switch.on {
+      background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+    }
+
+    .switch.on::after {
+      transform: translateX(30px);
+    }
+
+    .dashboard {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .usage-ring {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at center, var(--soft) 0 43%, transparent 44%),
+        conic-gradient(var(--ring-color, var(--danger)) 0deg, rgba(24, 60, 58, 0.1) 0deg);
+      transition: background 0.4s ease;
+    }
+
+    .usage-ring::before {
+      content: "";
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: inset 0 0 0 1px rgba(17, 33, 31, 0.05);
+    }
+
+    .usage-ring .ring-content {
+      position: relative;
+      text-align: center;
+      width: 70%;
+      z-index: 1;
+    }
+
+    .usage-ring .value {
+      display: block;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1;
+    }
+
+    .usage-ring .label {
+      display: block;
+      margin-top: 0.45rem;
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      opacity: 0.7;
+    }
+
+    .impact {
+      padding: 1rem 1.1rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.68);
+      min-height: 106px;
+    }
+
+    .impact strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 1.05rem;
+    }
+
+    .tip-strip {
+      margin-top: 1.4rem;
+      padding: 1.2rem 1.3rem;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(24, 60, 58, 0.94), rgba(76, 149, 108, 0.92));
+      color: white;
+    }
+
+    .tip-strip p {
+      margin: 0.35rem 0 0;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .pledge {
+      margin-top: 1.4rem;
+      padding: 1.4rem;
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(244, 162, 89, 0.22), rgba(255, 255, 255, 0.52)),
+        rgba(255, 255, 255, 0.66);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .pledge button {
+      padding: 0.95rem 1.35rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--deep);
+      color: white;
+      font: inherit;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .pledge button:hover {
+      transform: translateY(-1px);
+      background: #0d2927;
+    }
+
+    .footer-note {
+      margin-top: 1.1rem;
+      text-align: center;
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .meter {
+        grid-template-columns: 1fr;
+      }
+
+      .page {
+        width: min(100% - 1rem, 1000px);
+      }
+
+      h1 {
+        font-size: clamp(2.4rem, 12vw, 4.4rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <article class="headline card">
+        <div class="eyebrow">Energy-saving awareness campaign</div>
+        <h1>Switch off the waste. Keep the future bright.</h1>
+        <p>
+          Every forgotten light, overheated room, and always-on screen quietly drains power.
+          This little interactive story turns those choices into a visible impact so people feel
+          how <strong>small habits can protect big resources</strong>.
+        </p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span>Campaign message</span>
+            <strong>Use electricity with intention</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Core action</span>
+            <strong>Turn off what you are not using</strong>
+          </div>
+        </div>
+      </article>
+
+      <aside class="scene card">
+        <div class="scene-wrap" id="sceneWrap">
+          <div class="sun"></div>
+          <div class="city">
+            <div class="building b1"></div>
+            <div class="building b2"></div>
+            <div class="building b3"></div>
+            <div class="building b4"></div>
+            <div class="building b5"></div>
+          </div>
+          <div class="ground"></div>
+          <div class="energy-wave" id="energyWave"></div>
+        </div>
+        <div class="scene-caption">
+          <strong id="sceneMessage">Balanced homes mean a healthier city glow.</strong>
+          <span id="cityState">City load: stable</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="meter">
+      <section class="controls card">
+        <h2>How much power are you wasting right now?</h2>
+        <p class="subcopy">
+          Toggle common habits. The meter reacts instantly, and the skyline changes with it.
+          The goal is simple: comfort without careless consumption.
+        </p>
+
+        <div class="device-list" id="deviceList">
+          <div class="device" data-watts="60" data-name="Unused lights" data-tip="Switch off empty-room lights and let daylight do the work.">
+            <div class="icon">LT</div>
+            <div>
+              <strong>Lights left on</strong>
+              <span>60 W quietly burned in an empty room</span>
+            </div>
+            <button class="switch on" aria-label="Toggle unused lights"></button>
+          </div>
+
+          <div class="device" data-watts="1500" data-name="Overworked air conditioning" data-tip="Raise the thermostat a little and close curtains during peak heat.">
+            <div class="icon">AC</div>
+            <div>
+              <strong>Air conditioner set too low</strong>
+              <span>1,500 W when cooling more than needed</span>
+            </div>
+            <button class="switch on" aria-label="Toggle air conditioner"></button>
+          </div>
+
+          <div class="device" data-watts="120" data-name="TV on standby" data-tip="Turn devices fully off instead of leaving them glowing all night.">
+            <div class="icon">TV</div>
+            <div>
+              <strong>TV and console still running</strong>
+              <span>120 W for a room nobody is using</span>
+            </div>
+            <button class="switch on" aria-label="Toggle entertainment devices"></button>
+          </div>
+
+          <div class="device" data-watts="2000" data-name="Water heater running all day" data-tip="Use timers so heavy appliances work only when they are needed.">
+            <div class="icon">HW</div>
+            <div>
+              <strong>Water heater left active</strong>
+              <span>2,000 W even when no one needs hot water</span>
+            </div>
+            <button class="switch on" aria-label="Toggle water heater"></button>
+          </div>
+        </div>
+
+        <div class="tip-strip">
+          <strong>Fast win</strong>
+          <p id="tipText">Switch off empty-room lights and let daylight do the work.</p>
+        </div>
+      </section>
+
+      <section class="insights card">
+        <h3>Live impact meter</h3>
+        <p class="subcopy">
+          Lower demand means fewer fuel-heavy peaks, lower costs, and a more reliable grid for everyone.
+        </p>
+
+        <div class="dashboard">
+          <div class="usage-ring" id="usageRing">
+            <div class="ring-content">
+              <span class="value" id="wattsValue">3680</span>
+              <span class="label">watts being wasted</span>
+            </div>
+          </div>
+
+          <div class="impact">
+            <strong id="impactTitle">High demand alert</strong>
+            <span id="impactText">Several heavy loads are still running. A few careful choices can dramatically cut unnecessary electricity use.</span>
+          </div>
+
+          <div class="impact">
+            <strong id="savedValue">You could save 3.68 kW right now</strong>
+            <span id="savedText">That is enough to show how daily habits, not just technology, shape the health of the grid.</span>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="pledge card">
+      <div>
+        <strong id="pledgeTitle">Take the one-room challenge.</strong>
+        <p id="pledgeText">Before leaving any room today, switch off one thing you do not need.</p>
+      </div>
+      <button id="pledgeButton">I will save energy today</button>
+    </section>
+
+    <p class="footer-note" id="footerNote">Electricity is powerful. Using it wisely is even more powerful.</p>
+  </main>
+
+  <script>
+    const devices = [...document.querySelectorAll(".device")];
+    const usageRing = document.getElementById("usageRing");
+    const wattsValue = document.getElementById("wattsValue");
+    const tipText = document.getElementById("tipText");
+    const impactTitle = document.getElementById("impactTitle");
+    const impactText = document.getElementById("impactText");
+    const savedValue = document.getElementById("savedValue");
+    const savedText = document.getElementById("savedText");
+    const sceneWrap = document.getElementById("sceneWrap");
+    const sceneMessage = document.getElementById("sceneMessage");
+    const cityState = document.getElementById("cityState");
+    const energyWave = document.getElementById("energyWave");
+    const pledgeButton = document.getElementById("pledgeButton");
+    const pledgeTitle = document.getElementById("pledgeTitle");
+    const pledgeText = document.getElementById("pledgeText");
+    const footerNote = document.getElementById("footerNote");
+    const maxWatts = devices.reduce((sum, device) => sum + Number(device.dataset.watts), 0);
+
+    function updateView(sourceDevice) {
+      let total = 0;
+
+      devices.forEach((device) => {
+        const button = device.querySelector(".switch");
+        const isOn = button.classList.contains("on");
+        device.classList.toggle("active", isOn);
+        if (isOn) {
+          total += Number(device.dataset.watts);
+        }
+      });
+
+      const fraction = total / maxWatts;
+      const degrees = Math.max(8, Math.round(fraction * 360));
+      const ringColor = total > maxWatts * 0.55 ? "#c84630" : total > maxWatts * 0.2 ? "#f4a259" : "#4c956c";
+      usageRing.style.setProperty("--ring-color", ringColor);
+      usageRing.style.background =
+        "radial-gradient(circle at center, var(--soft) 0 43%, transparent 44%), conic-gradient(" +
+        ringColor + " " + degrees + "deg, rgba(24, 60, 58, 0.1) " + degrees + "deg)";
+
+      wattsValue.textContent = String(total);
+      savedValue.textContent = "You could save " + (total / 1000).toFixed(2) + " kW right now";
+
+      if (sourceDevice) {
+        tipText.textContent = sourceDevice.dataset.tip;
+      }
+
+      if (total > maxWatts * 0.55) {
+        impactTitle.textContent = "High demand alert";
+        impactText.textContent = "Several heavy loads are still running. A few careful choices can dramatically cut unnecessary electricity use.";
+        savedText.textContent = "Big appliances create the biggest spikes. Use them thoughtfully, not automatically.";
+        sceneMessage.textContent = "The city is straining under avoidable demand.";
+        cityState.textContent = "City load: overloaded";
+        sceneWrap.style.filter = "saturate(0.95) brightness(0.92)";
+        energyWave.style.opacity = "1";
+        energyWave.style.animationDuration = "0.9s";
+        document.documentElement.style.setProperty("--window-color", "#ffd480");
+        document.documentElement.style.setProperty("--window-opacity", "1");
+      } else if (total > maxWatts * 0.2) {
+        impactTitle.textContent = "Better, but not efficient yet";
+        impactText.textContent = "You have reduced waste, but there is still room to trim demand and keep the grid calmer.";
+        savedText.textContent = "Smart use is not about darkness or discomfort. It is about choosing what matters right now.";
+        sceneMessage.textContent = "A smarter city begins with a few switched-off habits.";
+        cityState.textContent = "City load: improving";
+        sceneWrap.style.filter = "saturate(1) brightness(1)";
+        energyWave.style.opacity = "0.7";
+        energyWave.style.animationDuration = "1.4s";
+        document.documentElement.style.setProperty("--window-color", "#ffe39a");
+        document.documentElement.style.setProperty("--window-opacity", "0.72");
+      } else {
+        impactTitle.textContent = "Excellent energy discipline";
+        impactText.textContent = "This is what responsible electricity use looks like: comfort, awareness, and less waste.";
+        savedText.textContent = "When many people make these choices together, the whole city benefits.";
+        sceneMessage.textContent = "Balanced homes mean a healthier city glow.";
+        cityState.textContent = "City load: stable";
+        sceneWrap.style.filter = "saturate(1.12) brightness(1.03)";
+        energyWave.style.opacity = "0.35";
+        energyWave.style.animationDuration = "2.6s";
+        document.documentElement.style.setProperty("--window-color", "#c7f1b8");
+        document.documentElement.style.setProperty("--window-opacity", "0.36");
+      }
+
+      footerNote.textContent =
+        total === 0
+          ? "Zero unnecessary load. This is how wise electricity use feels."
+          : "Electricity is powerful. Using it wisely is even more powerful.";
+    }
+
+    devices.forEach((device) => {
+      const button = device.querySelector(".switch");
+      button.addEventListener("click", () => {
+        button.classList.toggle("on");
+        updateView(device);
+      });
+    });
+
+    pledgeButton.addEventListener("click", () => {
+      pledgeTitle.textContent = "Pledge recorded.";
+      pledgeText.textContent = "Today’s mission: switch off one light, unplug one idle device, and share the habit with someone else.";
+      pledgeButton.textContent = "Energy saver activated";
+      pledgeButton.disabled = true;
+      pledgeButton.style.opacity = "0.75";
+      pledgeButton.style.cursor = "default";
+    });
+
+    updateView(devices[0]);
+  </script>
+</body>
+</html>
